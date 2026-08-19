@@ -3,7 +3,7 @@ type: bug
 status: in-progress
 created: 2026-08-19
 updated: 2026-08-19
-stage: 2
+stage: 3
 stage_attempt: 1
 ---
 
@@ -15,7 +15,8 @@ stage_attempt: 1
 
 - **Stage 1 (Reproduction):** reproduced in four commands without a run; Class A.
 - **Stage 2 (Root cause):** the rule names a file type where the directory is the unit; nothing asserts what a scaffolded project ignores.
-- **Stage 3 (Regression test):** pending
+- **Stage 3 (Regression test):**
+  - [TEST-0009](../tests/TEST-0009-scaffolded-projects-ignore-their-run-artefacts.md) - a scaffolded project ignores everything the loop writes into `logs/`; RED before the fix.
 - **Stage 4 (Fix):** pending
 
 ## Symptom
@@ -133,5 +134,38 @@ artefacts there.
 **Why the test net missed it.** The skeleton's structural specs assert what a
 scaffolded project *contains* and never what it *ignores*, so the shipped ignore
 rules were outside every existing assertion.
+
+**Approved:** 2026-08-19
+
+## Stage 3 — Regression test
+
+### Discussion
+
+#### 2026-08-19
+
+**Three filenames, and the third one no longer exists.** The assertion checks a
+`.log`, a `.json` and a `last-run.md` under `logs/`. That last file was removed
+from the orchestrator when it began writing a machine-readable record, and it is
+asserted anyway: the rule has to hold for artefacts nobody has thought of yet,
+and a test listing only the two names in use today would need editing the next
+time this happens — which is exactly what did not happen the last time.
+
+**Two levels of assertion, deliberately.** One checks the rule (`logs/` is a
+directory rule, not a list of names), the other checks the symptom (`git add -A`
+stages nothing under `logs/`). The second is what actually bit, because staging
+is where the defect turned into commits; the first is what stops the fix being a
+patch that names today's files.
+
+**Verified RED.** Against the unfixed skeleton, `.log` is ignored and both the
+`.json` and the `.md` are not, and there is no `logs/` rule at all.
+
+### Outcome
+
+[TEST-0009](../tests/TEST-0009-scaffolded-projects-ignore-their-run-artefacts.md)
+in `docs/tests/`, structural, with a shell assertion that scaffolds a throwaway
+copy of `skeleton/` and asks `git check-ignore` directly.
+
+RED confirmed by running it: `logs/record-….json` and `logs/last-run.md` are both
+reported not ignored, and `.gitignore` carries no `logs/` rule.
 
 **Approved:** 2026-08-19

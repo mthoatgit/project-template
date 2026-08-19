@@ -10,3 +10,4 @@
 | TEST-0005 | E1-orchestrator-extraction | procedural | REQ-0003 | TASK-0005 | A missing installation is reported without failing the scaffold     | passing       |
 | TEST-0007 | E1-orchestrator-extraction | procedural | REQ-0007 | TASK-0008 | The dashboard is de-vendored and still reports                      | passing       |
 | TEST-0008 | E1-orchestrator-extraction | procedural | REQ-0002 | TASK-0002 | A scaffolded project explains its own execution to a cold reader    | passing       |
+| TEST-0009 | none | structural | none | BUG-0009 | A scaffolded project ignores everything the loop writes into logs/ | failing |

@@ -1,3 +1,3 @@
 | ID  | Type   | Stage            | Status      | Title                                                                                | File                                                    | Created    |
 |-----|--------|------------------|-------------|--------------------------------------------------------------------------------------|---------------------------------------------------------|------------|
-| 038 | bug    | 2 - Root cause   | in-progress | A scaffolded project commits the run artefacts the loop writes into it | [→](038-scaffolded-projects-commit-their-own-run-logs.md) | 2026-08-19 |
+| 038 | bug    | 3 - Regression test | in-progress | A scaffolded project commits the run artefacts the loop writes into it | [→](038-scaffolded-projects-commit-their-own-run-logs.md) | 2026-08-19 |
