@@ -3,7 +3,7 @@ type: bug
 status: in-progress
 created: 2026-08-19
 updated: 2026-08-19
-stage: 1
+stage: 2
 stage_attempt: 1
 ---
 
@@ -14,7 +14,7 @@ stage_attempt: 1
 ## Artefacts
 
 - **Stage 1 (Reproduction):** reproduced in four commands without a run; Class A.
-- **Stage 2 (Root cause):** pending
+- **Stage 2 (Root cause):** the rule names a file type where the directory is the unit; nothing asserts what a scaffolded project ignores.
 - **Stage 3 (Regression test):** pending
 - **Stage 4 (Fix):** pending
 
@@ -88,5 +88,50 @@ Expected: everything the loop writes into `logs/` stays out of history, as the
 two transcripts already do. Actual: only `*.log` stays out.
 
 **Class A** — a structural assertion over the shipped ignore rules catches it.
+
+**Approved:** 2026-08-19
+
+## Stage 2 — Root cause
+
+### Discussion
+
+#### 2026-08-19
+
+**The rule describes a file type where the directory is the unit.** `*.log` was
+written when the loop produced exactly two artefacts per run and both were logs.
+It is a rule about names, and it happened to cover the whole of `logs/` for as
+long as everything in there was named `*.log`. The moment anything else landed
+there — `last-run.md` first, `record-<run_id>.json` now — the rule kept matching
+what it always matched and stopped covering what it was meant to cover.
+
+Nothing broke; the rule simply never said what it meant. `logs/` is a per-run
+artefact directory, and its contents are process residue whatever they are
+called. What belongs in the ignore file is the directory.
+
+**Why it reached every project.** The skeleton is copied at scaffold time and
+never syncs afterwards, so a correction made in one project does not travel. The
+orchestrator repository hit this exact case on 2026-08-17 and fixed its own
+`.gitignore` — with a comment naming item 016 and the future machine-readable run
+files — and that fix stayed there. The skeleton is the one copy that had to
+change for the others to inherit it, and it is the one that did not.
+
+**Why the test net missed it.** `docs/tests/` holds eight structural specs about
+what the skeleton contains, and every one of them asserts the presence or absence
+of files and content — no orchestrator artefacts retained, no bundled
+instructions, the scaffolded project is legible. None asserts anything about what
+a scaffolded project *ignores*. The ignore file is shipped content like any other
+and was never treated as such.
+
+### Outcome
+
+**Why the behaviour emerges.** `skeleton/.gitignore` states `*.log`, a rule about
+file names, where the unit that needs ignoring is the `logs/` directory. It
+covered that directory only for as long as everything inside it was named
+`*.log`, which stopped being true when the loop began writing other per-run
+artefacts there.
+
+**Why the test net missed it.** The skeleton's structural specs assert what a
+scaffolded project *contains* and never what it *ignores*, so the shipped ignore
+rules were outside every existing assertion.
 
 **Approved:** 2026-08-19
