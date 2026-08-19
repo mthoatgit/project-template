@@ -1,9 +1,9 @@
 ---
 type: bug
-status: in-progress
+status: done
 created: 2026-08-19
 updated: 2026-08-19
-stage: 3
+stage: 4
 stage_attempt: 1
 ---
 
@@ -16,8 +16,10 @@ stage_attempt: 1
 - **Stage 1 (Reproduction):** reproduced in four commands without a run; Class A.
 - **Stage 2 (Root cause):** the rule names a file type where the directory is the unit; nothing asserts what a scaffolded project ignores.
 - **Stage 3 (Regression test):**
-  - [TEST-0009](../tests/TEST-0009-scaffolded-projects-ignore-their-run-artefacts.md) - a scaffolded project ignores everything the loop writes into `logs/`; RED before the fix.
-- **Stage 4 (Fix):** pending
+  - [TEST-0009](../../tests/TEST-0009-scaffolded-projects-ignore-their-run-artefacts.md) - a scaffolded project ignores everything the loop writes into `logs/`; RED before the fix.
+- **Stage 4 (Fix):**
+  - [BUG-0009](../../tasks/BUG-0009-ignore-the-logs-directory.md) - the fix artefact.
+  - `skeleton/.gitignore` - `logs/` ignored as a directory.
 
 ## Symptom
 
@@ -161,11 +163,45 @@ patch that names today's files.
 
 ### Outcome
 
-[TEST-0009](../tests/TEST-0009-scaffolded-projects-ignore-their-run-artefacts.md)
+[TEST-0009](../../tests/TEST-0009-scaffolded-projects-ignore-their-run-artefacts.md)
 in `docs/tests/`, structural, with a shell assertion that scaffolds a throwaway
 copy of `skeleton/` and asks `git check-ignore` directly.
 
 RED confirmed by running it: `logs/record-….json` and `logs/last-run.md` are both
 reported not ignored, and `.gitignore` carries no `logs/` rule.
+
+**Approved:** 2026-08-19
+
+## Stage 4 — Fix
+
+### Discussion
+
+#### 2026-08-19
+
+One line, and the comment above it is the part that has to survive. `logs/` goes
+in above the existing `*.log`, which stays — a stray log outside the directory is
+still noise. What the comment records is why the unit is the directory: the loop
+writes several kinds of artefact there, `git_commit_task` stages with
+`git add -A`, and a rule about file names lets every new artefact type into the
+history. Without that sentence the next reader sees two overlapping rules and
+deletes the one that looks redundant.
+
+The wording deliberately mirrors the orchestrator repository's own `.gitignore`,
+which received this correction on 2026-08-17 and carries the same reasoning.
+Two copies of a rule that must not drift is worth one sentence of duplication;
+the alternative was the situation this bug is about.
+
+**Executed by hand.** The class is A, and the regression test is a shell
+assertion rather than a suite entry, because this repository has no test runner —
+its verification has always been structural specs run at acceptance.
+
+### Outcome
+
+[BUG-0009](../tasks/BUG-0009-ignore-the-logs-directory.md) in `docs/tasks/`, and
+the fix in `skeleton/.gitignore`: `logs/` added above `*.log` with a comment
+naming why.
+
+TEST-0009 verified GREEN against the fixed skeleton — all three filenames ignored,
+the directory rule present, and `git add -A` stages nothing under `logs/`.
 
 **Approved:** 2026-08-19

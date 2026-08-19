@@ -9,3 +9,4 @@
 | TASK-0005 | E1-orchestrator-extraction | task | Add the availability check to /new-project                               | done          |
 | TASK-0006 | E1-orchestrator-extraction | task | Drop the bundled-orchestrator instructions from the scaffolding commands | done          |
 | TASK-0008 | E1-orchestrator-extraction | task | De-vendor orchestrator-dashboard                                         | done          |
+| BUG-0009  | none | bug  | Ignore the logs directory, not just *.log | done    |

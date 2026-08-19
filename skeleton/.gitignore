@@ -13,7 +13,12 @@ Thumbs.db
 # Local API testing tools (e.g. Bruno collections kept out of source control)
 bruno/
 
-# Logs
+# Logs — the whole per-run artefact directory, not just *.log. The
+# orchestrator writes its transcripts, its progress log and its
+# machine-readable run record here, and git_commit_task stages with
+# `git add -A`; a rule about file names lets every new artefact type
+# into the history (bug 038).
+logs/
 *.log
 
 # --- Stack-specific entries ---
