@@ -19,10 +19,10 @@ project-template/
 ├── CLAUDE.md              ← project-template's own maintainer context
 ├── README.md              ← this file
 ├── docs/                  ← its OWN concept, backlog, specs, ADRs, tasks, tests
-└── scripts/               ← init-verify.py, the /dev:init-project post-write check
+└── scripts/               ← init-verify.py, the /dev:new-project post-write check
 ```
 
-`/dev:new-project` copies `skeleton/.` into the target directory and runs `/dev:init-project` fill logic (project name, seed item 001). project-template develops itself using the same phased workflow — items live in the ROOT `docs/backlog/`, and its REQs / ADRs / tasks / tests file at root too.
+`/dev:new-project` copies `skeleton/.` into the target directory and fills it (project name, seed item 001). project-template develops itself using the same phased workflow — items live in the ROOT `docs/backlog/`, and its REQs / ADRs / tasks / tests file at root too.
 
 There is no product here, no build step and no test runner. Tasks are implemented by an orchestrator that lives in its own repository at `~/dev/orchestrator`, installed once per machine and shared by every project — see [`docs/adr/0003-medium-and-dependencies.md`](docs/adr/0003-medium-and-dependencies.md).
 
@@ -30,12 +30,9 @@ There is no product here, no build step and no test runner. Tasks are implemente
 
 ### One-time setup (per new repo)
 
-1. Click **"Use this template"** on GitHub → pick a name, clone locally.
-2. Add the OAuth secret: **Settings → Secrets and variables → Actions →** `CLAUDE_CODE_OAUTH_TOKEN`.
-3. Open the project in your IDE with Claude Code installed.
-4. Run **`/dev:init-project`** — fills `CLAUDE.md`, replaces `README.md` with a real project README, seeds **item 001** with your seed idea.
-
-Alternatively, from an existing Claude Code session in another project, run **`/dev:new-project <name>`** — it copies `skeleton/*` and applies `/dev:init-project` in one flow.
+1. In any Claude Code session, run **`/dev:new-project <name>`**. It copies `skeleton/*` to `~/dev/<name>`, fills `CLAUDE.md` and `README.md`, seeds **item 001** with your idea and makes the first commit.
+2. Open a new Claude Code session in the new folder.
+3. Once the project has a GitHub repo, add the OAuth secret: **Settings → Secrets and variables → Actions →** `CLAUDE_CODE_OAUTH_TOKEN`.
 
 ### The workflow in one paragraph
 
@@ -46,14 +43,14 @@ Everything starts as a **backlog item** in `docs/backlog/`. Each item's type bin
 
 Each stage is deliberately entered, has its own approval gate, and produces its own commit — **never bundled** with adjacent stages. The design conversation for a stage happens inside that stage's `### Discussion` sub-section in the item file itself; artefacts (`concept.md`, REQs, ADRs, task files, test scenarios) live in their respective `docs/` folders and back-link to the item as their `Source`. When all applicable stages complete, the item flips to `done` and moves to `docs/backlog/archive/` in the same commit as the final stage's output.
 
-Item 001 is a naming convention: `/dev:init-project` files it as the project's origin story, its Stage 1 writes the initial `docs/concept.md`, and its Stage 3 always produces `ADR-0001` (tech stack) per the **founding-ADR rule**.
+Item 001 is a naming convention: `/dev:new-project` files it as the project's origin story, its Stage 1 writes the initial `docs/concept.md`, and its Stage 3 always produces `ADR-0001` (tech stack) per the **founding-ADR rule**.
 
 For the full flow diagram + skill map, see [`skeleton/docs/workflow-overview.md`](skeleton/docs/workflow-overview.md).
 
 ### Typical first session (downstream)
 
 ```text
-/dev:init-project "<name>"            ← Bootstrap — CLAUDE.md + README + docs/backlog/001-<seed-slug>.md
+/dev:new-project <name>               ← Bootstrap — CLAUDE.md + README + docs/backlog/001-<seed-slug>.md
 /dev:backlog 001                      ← Enter Stage 1 (Concept) — design conversation in the item body
 ... approve Stage 1, commit ...   ← docs/concept.md written, item Outcome back-links to commit
                                     Stage 2 (REQ + Epic-Birth) writes docs/specs/epics/E1-<slug>/REQ-<NNNN>-*.md
@@ -72,8 +69,8 @@ For the full flow diagram + skill map, see [`skeleton/docs/workflow-overview.md`
 
 ```
 skeleton/                          Everything copied into new downstream projects
-├── CLAUDE.md                       Project-specific context template (filled by /dev:init-project)
-├── README.md                       Downstream README template (replaced by /dev:init-project)
+├── CLAUDE.md                       Project-specific context template (filled by /dev:new-project)
+├── README.md                       Downstream README template (replaced by /dev:new-project)
 ├── .claude/settings.json           Claude Code permissions + model default
 ├── .github/workflows/              CI stubs delegating to mthoatgit/workflows@v1
 ├── .gitignore, .gitattributes      Generic ignores + line-ending normalization
@@ -96,7 +93,7 @@ skeleton/                          Everything copied into new downstream project
 CLAUDE.md                          project-template's own maintainer context
 README.md                          this file
 docs/                              its own concept, backlog, specs, adr, architecture, tasks, tests
-scripts/init-verify.py             post-write autofix + hard-check run by /dev:init-project
+scripts/init-verify.py             post-write autofix + hard-check run by /dev:new-project
 ```
 
 ## Replacing the placeholders (downstream)

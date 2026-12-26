@@ -4,7 +4,7 @@ status: template
 
 # <Project Name>
 
-> **Template file.** Replaced by `/dev:init-project` with a minimal project README
+> **Template file.** Replaced by `/dev:new-project` with a minimal project README
 > naming the project, one-line description, and pointing at `docs/` for the
 > phased-workflow content. Remove this banner and the frontmatter when filled.
 

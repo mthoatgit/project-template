@@ -6,7 +6,7 @@
 
 **Dual-nature layout.** Every file is on one side of a line, and which side decides who owns it:
 
-- **`skeleton/`** — what a fresh downstream project starts with. `/dev:new-project` copies `skeleton/.` wholesale and runs `/dev:init-project` fill logic. Treat it as the pristine mirror.
+- **`skeleton/`** — what a fresh downstream project starts with. `/dev:new-project` copies `skeleton/.` wholesale and fills it for the new project. Treat it as the pristine mirror.
 - **Root (`./`)** — project-template's own artefacts: this file, `README.md`, and `docs/` holding its real concept, backlog, REQs, ADRs, tasks and tests about ITSELF.
 
 When editing downstream-facing content, edit under `skeleton/`. When developing project-template itself, the work lives at root — mirroring the folder shape downstream projects use.
@@ -26,7 +26,7 @@ Authoritative source: `docs/architecture/system-design.md` + `docs/adr/0003-medi
 
 ## Commands
 
-There is no build, no test, and no run command. The one executable file is a scaffold-time helper invoked by `/dev:init-project`, never run against this repository:
+There is no build, no test, and no run command. The one executable file is a scaffold-time helper invoked by `/dev:new-project`, never run against this repository:
 
 ```bash
 python scripts/init-verify.py <target-project-dir>
@@ -54,7 +54,7 @@ Coverage: `docs/tests/index.md`.
 - `docs/concept.md` — what this project is.
 - `docs/backlog/` — project-template's own backlog; `archive/` holds items 001..035.
 - `docs/specs/`, `docs/adr/`, `docs/architecture/`, `docs/tasks/`, `docs/tests/` — its own REQs, decisions, system design, work items and test specs.
-- `scripts/init-verify.py` — post-write autofix and hard-check for `/dev:init-project`. Runs against a target project at scaffold time.
+- `scripts/init-verify.py` — post-write autofix and hard-check for `/dev:new-project`. Runs against a target project at scaffold time.
 
 Full structure: `docs/architecture/system-design.md`.
 
