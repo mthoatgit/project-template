@@ -137,7 +137,7 @@ constrained by the pinned regression test from Stage 3.
 | `dev/lifecycle/change.md` | 6-stage lifecycle for change |
 | `dev/lifecycle/bug.md` | 4-stage lifecycle for bug |
 | `dev/lifecycle/spike.md` | 3-stage lifecycle for spike, including its branch, tag and closing ADR |
-| `dev/lifecycle/tooling.md` | 3-stage lifecycle for items in `~/.claude` itself |
+| `dev/lifecycle/dotfile.md` | 3-stage lifecycle for items in `~/.claude` itself |
 | `dev/lifecycle/stages/concept.md` | Artefact spec for `docs/concept.md` (used at Stage 1 of featurework) |
 | `dev/lifecycle/stages/requirements.md` | Artefact spec for REQ entries + Epic files (used at Stage 2 of featurework) |
 | `dev/lifecycle/stages/architecture.md` | Artefact spec for ADR + `docs/architecture/system-design.md` (used at Stage 3 of featurework) |
