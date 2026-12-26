@@ -96,8 +96,8 @@ technical approach (Stage 3). Only the user starts one, and its branch is never 
 
 ```mermaid
 flowchart TD
-    S1["/dev:start-epic &lt;N&gt;<br/>reads Epic file + tasks<br/>outputs confirmation block"] -->|user confirms go| S2["create branch<br/>epic/&lt;n&gt;-&lt;slug&gt; from main"]
-    S2 --> S3["/dev:scaffold &lt;N&gt;<br/>empty skeletons only, no logic<br/>commit: [scaffold] E&lt;N&gt;"]
+    S1["/dev:scaffold &lt;N&gt;<br/>checks prerequisites"] --> S2["create branch<br/>epic/&lt;n&gt;-&lt;slug&gt; from main"]
+    S2 --> S3["empty skeletons only, no logic<br/>commit: [scaffold] E&lt;N&gt;"]
     S3 --> S4["orchestrator starts<br/>(installed, not in this repo)"]
     S4 --> Loop{"next task<br/>TASK-&lt;NNNN&gt;?"}
     Loop -->|yes| Ralph["Ralph Loop<br/>Claude implements + writes tests"]
@@ -121,7 +121,7 @@ flowchart TD
     class Human terminal;
 ```
 
-`/dev:start-epic` creates the Epic branch locally. Claude never commits during the loops
+`/dev:scaffold` creates the Epic branch locally. Claude never commits during the loops
 (the orchestrator owns the per-task commit), and never merges or pushes
 to `main` directly — the user always merges.
 

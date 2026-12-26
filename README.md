@@ -64,7 +64,7 @@ For the full flow diagram + skill map, see [`skeleton/docs/workflow-overview.md`
 ... approve Stage 4, commit ...
                                     Stage 5 (Tests) writes docs/tests/TEST-<NNNN>-*.md (item archives)
 ... approve Stage 5, commit ...
-/dev:start-epic 1                     ← Implementation phase — orchestrator-driven TDD loop
+/dev:scaffold 1                       ← Implementation phase — orchestrator-driven TDD loop
 /dev:ship-epic                        ← Self-review + open PR
 ```
 
