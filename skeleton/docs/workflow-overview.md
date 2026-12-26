@@ -19,7 +19,7 @@ pointers to every artefact it produced.
 
 ```mermaid
 flowchart TD
-    Capture(["Capture in /backlog<br/>type + day-zero framing"])
+    Capture(["Capture in /dev:backlog<br/>type + day-zero framing"])
     Capture --> TypeCheck{"Type?"}
     TypeCheck -->|change| FW["Featurework<br/>6 stages"]
     TypeCheck -->|bug| Bug["Bug<br/>4 stages"]
@@ -96,8 +96,8 @@ technical approach (Stage 3). Only the user starts one, and its branch is never 
 
 ```mermaid
 flowchart TD
-    S1["/start-epic &lt;N&gt;<br/>reads Epic file + tasks<br/>outputs confirmation block"] -->|user confirms go| S2["create branch<br/>epic/&lt;n&gt;-&lt;slug&gt; from main"]
-    S2 --> S3["/scaffold &lt;N&gt;<br/>empty skeletons only, no logic<br/>commit: [scaffold] E&lt;N&gt;"]
+    S1["/dev:start-epic &lt;N&gt;<br/>reads Epic file + tasks<br/>outputs confirmation block"] -->|user confirms go| S2["create branch<br/>epic/&lt;n&gt;-&lt;slug&gt; from main"]
+    S2 --> S3["/dev:scaffold &lt;N&gt;<br/>empty skeletons only, no logic<br/>commit: [scaffold] E&lt;N&gt;"]
     S3 --> S4["orchestrator starts<br/>(installed, not in this repo)"]
     S4 --> Loop{"next task<br/>TASK-&lt;NNNN&gt;?"}
     Loop -->|yes| Ralph["Ralph Loop<br/>Claude implements + writes tests"]
@@ -107,7 +107,7 @@ flowchart TD
     Critic -->|rejected| Ralph
     Critic -->|approved| Commit["commit: feat: &lt;title&gt; (TASK-&lt;NNNN&gt;)"]
     Commit --> Loop
-    Loop -->|no — all done| Ship["/ship-epic"]
+    Loop -->|no — all done| Ship["/dev:ship-epic"]
     Ship --> Review["verify commit history<br/>self-review acceptance criteria"]
     Review --> Reflect["Reflect: scan upstream docs<br/>for drift caused by what was built"]
     Reflect -->|user approves fixes| DriftCommit["docs: commit<br/>(drift corrections)"]
@@ -121,7 +121,7 @@ flowchart TD
     class Human terminal;
 ```
 
-`/start-epic` creates the Epic branch locally. Claude never commits during the loops
+`/dev:start-epic` creates the Epic branch locally. Claude never commits during the loops
 (the orchestrator owns the per-task commit), and never merges or pushes
 to `main` directly — the user always merges.
 

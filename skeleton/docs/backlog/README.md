@@ -16,13 +16,13 @@ Living list of items to circle back on — bugs, changes and spikes. Universal c
 - **Artefacts section in the item.** Every featurework item carries an `## Artefacts` section between day-zero framing and the first stage section. It indexes outputs per stage: `pending` on creation, bumped at the respective stage's outcome write with a Markdown link to the artefact (or `not applicable — <reason>`).
 - **Archive-on-terminal.** Items with status `done`, `dropped`, or `superseded` live under `archive/`, and their row is removed from `index.md` — both in the same commit as the status flip. `index.md` is a current-work dashboard, not a historical ledger; history lives in the archived file itself (or `git log --follow`).
 - **Cross-references.** Backlog is SoT for open discussions and the life-ledger of items. `docs/tasks/index.md` is for accepted work with a TASK/BUG file.
-- **Adding.** Always collaborative. Never silent add. Adding = file op **AND** row entry in `index.md` in the **same commit**. `/backlog <type> <oneliner>` automates this.
+- **Adding.** Always collaborative. Never silent add. Adding = file op **AND** row entry in `index.md` in the **same commit**. `/dev:backlog <type> <oneliner>` automates this.
 - **Consultation.** On-demand. User asks "what's open" or points at an item.
-- **Slash-Command.** `/backlog` — universal entry point. Modes:
-  - `/backlog` — browse all open items grouped by type
-  - `/backlog <type> <oneliner>` — new item, type given directly
-  - `/backlog <oneliner>` — new item, type asked interactively
-  - `/backlog <NNN-slug>` — open / extend / promote an existing item
+- **Slash-Command.** `/dev:backlog` — universal entry point. Modes:
+  - `/dev:backlog` — browse all open items grouped by type
+  - `/dev:backlog <type> <oneliner>` — new item, type given directly
+  - `/dev:backlog <oneliner>` — new item, type asked interactively
+  - `/dev:backlog <NNN-slug>` — open / extend / promote an existing item
 - **Lifecycle & Stages.** Every item type is bound to a lifecycle. `dev/lifecycle/change.md` for change (6 stages), `dev/lifecycle/bug.md` for bug (4 stages), `dev/lifecycle/spike.md` for spike (3 stages).
 - **Terminal exits.**
   - `done` — All applicable stages complete.
