@@ -136,14 +136,13 @@ constrained by the pinned regression test from Stage 3.
 | `dev/backlog.md` | Universal capture and cross-cutting item conventions (types, universal frontmatter, item structure, design-conversation principles, cross-item references) |
 | `dev/lifecycle/change.md` | 6-stage lifecycle for change |
 | `dev/lifecycle/bug.md` | 4-stage lifecycle for bug |
-| `dev/lifecycle/spike.md` | 3-stage lifecycle for spike |
+| `dev/lifecycle/spike.md` | 3-stage lifecycle for spike, including its branch, tag and closing ADR |
 | `dev/lifecycle/tooling.md` | 3-stage lifecycle for items in `~/.claude` itself |
 | `dev/lifecycle/stages/concept.md` | Artefact spec for `docs/concept.md` (used at Stage 1 of featurework) |
 | `dev/lifecycle/stages/requirements.md` | Artefact spec for REQ entries + Epic files (used at Stage 2 of featurework) |
 | `dev/lifecycle/stages/architecture.md` | Artefact spec for ADR + `docs/architecture/system-design.md` (used at Stage 3 of featurework) |
 | `dev/lifecycle/stages/tasks.md` | Artefact spec for task files (used at Stage 4 of featurework and Stage 4 of bug) |
 | `dev/lifecycle/stages/tests.md` | Artefact spec for test-scenario files (used at Stage 5 of featurework and Stage 3 of bug) |
-| `dev/lifecycle/stages/spike-output.md` | Artefact spec for spike branches + closing ADRs |
 | `dev/lifecycle/stages/epics.md` | Epic naming/sizing conventions used across all featurework lifecycles |
 | `dev/lifecycle/stages/implementation.md` | Orchestrator + Git workflow for turning task/bug files into merged code |
 | `dev/new-project.md` | Scaffold flow for creating a fresh downstream project from project-template |
