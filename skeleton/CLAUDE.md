@@ -4,7 +4,7 @@ status: template
 
 # <Project Name>
 
-> **Template file.** Run `/dev:new-project` to fill this in, or do it manually.
+> **Template file.** Run `/dev new-project` to fill this in, or do it manually.
 > Global rules live in `~/.claude/CLAUDE.md`; project-specific rules go here.
 > Remove this banner and the YAML frontmatter once filled.
 >

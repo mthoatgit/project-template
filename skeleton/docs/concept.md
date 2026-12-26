@@ -5,7 +5,7 @@ status: template
 # <Project title>
 
 > **Template file.** Written the first time by Stage 1 (Concept) of
-> item 001's featurework lifecycle via `/dev:backlog 001`. Amended later
+> item 001's featurework lifecycle via `/dev 001`. Amended later
 > by Stage 1 of any backlog item whose lifecycle run changes what the
 > project is, who it's for, what's in scope, or what its constraints
 > are — every amendment lands in its own commit. Drop this block and

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""Post-write verify for /dev:new-project — enforce MUSTs that agent free-form
+"""Post-write verify for /dev new-project — enforce MUSTs that agent free-form
 fill rounds keep glossing.
 
-Invoked by /dev:new-project fill rule D (after CLAUDE.md, README.md, item 001, and
+Invoked by /dev new-project fill rule D (after CLAUDE.md, README.md, item 001, and
 docs/backlog/index.md have been written by the agent). Two jobs:
 
 1. AUTOFIX known scaffold-time misses whose correct value is knowable:
@@ -19,7 +19,7 @@ docs/backlog/index.md have been written by the agent). Two jobs:
 
 Exit codes:
   0 - all MUSTs satisfied (with or without autofixes)
-  1 - hard errors remain; /dev:new-project must stop and report to the user
+  1 - hard errors remain; /dev new-project must stop and report to the user
 
 Usage:
   python <path-to-project-template>/scripts/init-verify.py <project-root>
@@ -47,7 +47,7 @@ def verify(target: Path) -> int:
         for f in fixes:
             print(f"  - {f}")
     if errors:
-        print("\nERRORS (require manual fix before /dev:new-project can finish):")
+        print("\nERRORS (require manual fix before /dev new-project can finish):")
         for e in errors:
             print(f"  - {e}")
         return 1
@@ -125,7 +125,7 @@ def _check_readme(target: Path, fixes: list[str], errors: list[str]) -> None:
         errors.append(
             "README.md: missing the `## Implementation` section - it must name "
             "the orchestrator invocation and state the loop is installed, not "
-            "part of this repo (see /dev:new-project fill rule B)"
+            "part of this repo (see /dev new-project fill rule B)"
         )
     elif "~/dev/orchestrator" not in txt:
         errors.append(
