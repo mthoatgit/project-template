@@ -10,7 +10,7 @@ Developer tooling — project scaffolding and workflow supply.
 
 ## Out of Scope (for now)
 
-- The orchestrator loop itself: its code, its test suite, and its specification. It lives in `~/dev/orchestrator` and is consumed from one shared installation.
+- The orchestrator loop itself: its code, its test suite, and its specification. It lives in `~/dev/orchestrator-legacy` and is consumed from one shared installation.
 - Per-project pinning of the orchestrator version — decided against in that project's `ADR-0003`.
 - The workflow skills and slash commands, which live in `~/.claude` and are distributed from `dotfiles-claude`.
 - Executing, building, or testing anything. This project has no runtime code and no test suite of its own.

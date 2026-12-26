@@ -127,10 +127,10 @@ def _check_readme(target: Path, fixes: list[str], errors: list[str]) -> None:
             "the orchestrator invocation and state the loop is installed, not "
             "part of this repo (see /dev new-project fill rule B)"
         )
-    elif "~/dev/orchestrator" not in txt:
+    elif "~/dev/orchestrator-legacy" not in txt:
         errors.append(
             "README.md: `## Implementation` does not say where the orchestrator "
-            "lives - it must name `~/dev/orchestrator` as its source"
+            "lives - it must name `~/dev/orchestrator-legacy` as its source"
         )
 
     if txt != orig:

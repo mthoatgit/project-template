@@ -24,7 +24,7 @@ project-template/
 
 `/dev new-project` copies `skeleton/.` into the target directory and fills it (project name, seed item 001). project-template develops itself using the same phased workflow — items live in the ROOT `docs/backlog/`, and its REQs / ADRs / tasks / tests file at root too.
 
-There is no product here, no build step and no test runner. Tasks are implemented by an orchestrator that lives in its own repository at `~/dev/orchestrator`, installed once per machine and shared by every project — see [`docs/adr/0003-medium-and-dependencies.md`](docs/adr/0003-medium-and-dependencies.md).
+There is no product here, no build step and no test runner. Tasks are implemented by an orchestrator that lives in its own repository at `~/dev/orchestrator-legacy`, installed once per machine and shared by every project — see [`docs/adr/0003-medium-and-dependencies.md`](docs/adr/0003-medium-and-dependencies.md).
 
 ## Getting Started (downstream)
 
@@ -106,4 +106,4 @@ Template files are signalled by (1) `status: template` YAML frontmatter and (2) 
 
 - [mthoatgit/workflows](https://github.com/mthoatgit/workflows) — reusable GitHub Actions workflows (pinned via `@v1` in the stubs here).
 - [mthoatgit/dotfiles-claude](https://github.com/mthoatgit/dotfiles-claude) — the `~/.claude/` skills + commands + rules that this template's workflow depends on.
-- [mthoatgit/orchestrator](https://github.com/mthoatgit/orchestrator) — the task-execution loop. Installed once per machine at `~/dev/orchestrator` and shared by every project; never vendored into one.
+- [mthoatgit/orchestrator-legacy](https://github.com/mthoatgit/orchestrator-legacy) — the task-execution loop. Installed once per machine at `~/dev/orchestrator-legacy` and shared by every project; never vendored into one.

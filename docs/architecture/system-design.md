@@ -16,7 +16,7 @@ The one structural idea worth understanding before anything else is the split be
 | Runtime | None — no product, no build, no runner. Scaffold-time helpers only | 0003 |
 | Build / packaging | None | 0003 |
 | Test suite | None — verification is by inspection of the scaffolded result | 0003 |
-| Task execution | `~/dev/orchestrator`, one shared installation, consumed per **that project's** ADR 0003 | 0003 |
+| Task execution | `~/dev/orchestrator-legacy`, one shared installation, consumed per **that project's** ADR 0003 | 0003 |
 | Workflow skills + commands | `dotfiles-claude`, shared across every project on the machine | 0003 |
 
 ---
@@ -24,7 +24,7 @@ The one structural idea worth understanding before anything else is the split be
 ## Component Overview
 
 ```
-                    ~/.claude  (dotfiles-claude)          ~/dev/orchestrator
+                    ~/.claude  (dotfiles-claude)          ~/dev/orchestrator-legacy
                     skills, slash commands                 the loop, installed once
                             │                                      │
                             │ /new-project reads the               │ pip install -e

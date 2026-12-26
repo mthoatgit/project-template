@@ -44,7 +44,7 @@ A session that lands in a scaffolded project can tell from its `CLAUDE.md` alone
 
 ### Out (for now)
 
-- The orchestrator loop — its code, its test suite, and its specification. It lives in `~/dev/orchestrator`, is installed once per machine, and is used by every project from that one installation. This project's responsibility stops at availability and reference.
+- The orchestrator loop — its code, its test suite, and its specification. It lives in `~/dev/orchestrator-legacy`, is installed once per machine, and is used by every project from that one installation. This project's responsibility stops at availability and reference.
 - Per-project pinning of the orchestrator version. One shared installation means one version for everyone; that is the chosen property, decided in the orchestrator's `ADR-0003`, not a limitation to be worked around here.
 - The workflow skills and slash commands. They live in `~/.claude`, distributed from the `dotfiles-claude` repository, and are shared across every project on the machine rather than inherited per project.
 - Being a product, building anything, or running a test suite of its own. The one exception is scaffold-time tooling — a helper invoked from outside to check a project this one just created — which is a narrow permission rather than an open door.
@@ -53,6 +53,6 @@ A session that lands in a scaffolded project can tell from its `CLAUDE.md` alone
 ## Constraints
 
 - Documents, near enough. No build step and nothing to run in order to read what this project supplies — though using it does require Python for the scaffold-time check, and `pip` in the target environment before a scaffolded project can be implemented.
-- Three repositories have to stay in agreement and none of them is versioned with the others: this one, `~/dev/orchestrator` for the execution engine, and `dotfiles-claude` for the skills and commands. A change to the scaffold can require a matching change in one of the other two, and nothing enforces that automatically.
+- Three repositories have to stay in agreement and none of them is versioned with the others: this one, `~/dev/orchestrator-legacy` for the execution engine, and `dotfiles-claude` for the skills and commands. A change to the scaffold can require a matching change in one of the other two, and nothing enforces that automatically.
 - Downstream projects are seeded by copying `skeleton/` verbatim, which means anything that must reach an *already-scaffolded* project cannot travel by that route — it has to be applied to each project, or moved out to something shared.
 - Windows-first, with both PowerShell and the Bash tool in use.

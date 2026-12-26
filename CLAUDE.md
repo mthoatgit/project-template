@@ -21,7 +21,7 @@ Authoritative source: `docs/architecture/system-design.md` + `docs/adr/0003-medi
 | Runtime | None — no product, no build, no runner |
 | Build / packaging | None |
 | Test suite | None — verification is by inspection |
-| Task execution | `~/dev/orchestrator`, installed once per machine |
+| Task execution | `~/dev/orchestrator-legacy`, installed once per machine |
 | Workflow skills + commands | `dotfiles-claude`, shared across every project |
 
 ## Commands
@@ -45,7 +45,7 @@ Coverage: `docs/tests/index.md`.
 ## Dev Environment
 
 - Python 3.11+ on PATH — for `scripts/init-verify.py` and for the orchestrator's installation, not for anything in this repository.
-- The orchestrator MUST be installed (`pip install -e ~/dev/orchestrator`) for any project scaffolded from here to be implementable.
+- The orchestrator MUST be installed (`pip install -e ~/dev/orchestrator-legacy`) for any project scaffolded from here to be implementable.
 - Windows-first; Bash tool and PowerShell both work.
 
 ## Code Layout
@@ -66,7 +66,7 @@ Full structure: `docs/architecture/system-design.md`.
 
 ## Gotchas
 
-- Three repositories must stay in agreement and none is versioned with the others: this one, `~/dev/orchestrator`, and `dotfiles-claude` (which is `~/.claude/`, holding skills and commands). Committing here does not commit skill or command edits, and no single commit describes a working whole.
+- Three repositories must stay in agreement and none is versioned with the others: this one, `~/dev/orchestrator-legacy`, and `dotfiles-claude` (which is `~/.claude/`, holding skills and commands). Committing here does not commit skill or command edits, and no single commit describes a working whole.
 - Nothing reaches a project after it is scaffolded. There is no update channel; anything that must change afterwards has to live outside the scaffold.
 - Legacy commits from before the `skeleton/` restructure have `orchestrator/` at the repo root, and commits before Epic 1 have the loop's source in-tree. `git log --follow` preserves history across both moves.
 
@@ -78,6 +78,6 @@ Tasks are executed by the orchestrator. Claude MUST use it during the implementa
 orchestrator --tasks docs/tasks/ --project-dir .
 ```
 
-The orchestrator is **installed, not part of this repository** — its source lives at `~/dev/orchestrator`. See `~/dev/orchestrator/docs/consuming-the-orchestrator.md`.
+The orchestrator is **installed, not part of this repository** — its source lives at `~/dev/orchestrator-legacy`. See `~/dev/orchestrator-legacy/docs/consuming-the-orchestrator.md`.
 
 Epic 1 is the exception and MUST NOT be taken as precedent: it removed this project's test infrastructure, which the orchestrator requires in order to run, so it was implemented manually. Any Epic after it that has no test command has the same problem and MUST resolve it deliberately rather than by repeating the exception — see the `## Implementation note` in `docs/specs/epics/E1-orchestrator-extraction/E1-orchestrator-extraction.md`.
