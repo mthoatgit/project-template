@@ -11,8 +11,7 @@ status: template
 <One-line project description.>
 
 Detailed docs live under [`docs/`](docs/) and follow the phased workflow. See
-[`docs/workflow-overview.md`](docs/workflow-overview.md) for the diagram +
-skill map and [`CLAUDE.md`](CLAUDE.md) for project-specific context.
+[`CLAUDE.md`](CLAUDE.md) for project-specific context.
 
 ## Implementation
 

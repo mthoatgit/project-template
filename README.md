@@ -45,7 +45,7 @@ Each stage is deliberately entered, has its own approval gate, and produces its 
 
 Item 001 is a naming convention: `/dev:new-project` files it as the project's origin story, its Stage 1 writes the initial `docs/concept.md`, and its Stage 3 always produces `ADR-0001` (tech stack) per the **founding-ADR rule**.
 
-For the full flow diagram + skill map, see [`skeleton/docs/workflow-overview.md`](skeleton/docs/workflow-overview.md).
+The full rules live in the `dev` skill, `~/.claude/skills/dev/`.
 
 ### Typical first session (downstream)
 
@@ -75,7 +75,6 @@ skeleton/                          Everything copied into new downstream project
 ├── .github/workflows/              CI stubs delegating to mthoatgit/workflows@v1
 ├── .gitignore, .gitattributes      Generic ignores + line-ending normalization
 └── docs/
-    ├── workflow-overview.md        Lifecycle diagrams + skill map + Golden Rules
     ├── concept.md                  Living project overview (Stage 1 of item 001)
     ├── backlog/                    Universal capture — bugs and changes
     │   ├── README.md, index.md, templates/, archive/
