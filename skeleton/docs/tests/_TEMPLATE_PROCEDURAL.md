@@ -11,7 +11,7 @@ status: template
 **Source:** [[NNN-slug]]
 **REQ:** <REQ-ID>[, ...]
 **Task:** <TASK-<NNNN> — exactly ONE: the primary task whose Ralph Loop must green this test>
-<!-- **Also-covers:** <TASK-<NNNN>[, ...] — OPTIONAL, additional tasks this test exercises as a side effect. Informational only; the orchestrator ignores this field. Remove the header entirely when empty. See workflow-tests "Work-item anchoring". -->
+<!-- **Also-covers:** <TASK-<NNNN>[, ...] — OPTIONAL, additional tasks this test exercises as a side effect. Informational only; the orchestrator ignores this field. Remove the header entirely when empty. See dev/lifecycle/stages/tests.md "Work-item anchoring". -->
 **Last verified:** <YYYY-MM-DD by <who> OR never>
 
 ## Steps

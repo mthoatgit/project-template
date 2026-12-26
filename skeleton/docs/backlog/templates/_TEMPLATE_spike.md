@@ -4,11 +4,11 @@ status: template
 
 # <The question, as a question — one line>
 
-> **Template file.** Copy to `docs/backlog/<NNN>-<slug>.md` (NNN = highest existing ID + 1, zero-padded to 3 digits; slug in kebab-case). Replace the frontmatter above with the spike item frontmatter (`type: spike`, `status: raw`, `created: <today>`, `updated: <today>`, `stage: 1`, `stage_attempt: 1`, plus `serves:` and `timebox:` — see below) and remove this banner. See the `workflow-backlog` skill for structure and `workflow-lifecycle-spike` for how this item's stages work.
+> **Template file.** Copy to `docs/backlog/<NNN>-<slug>.md` (NNN = highest existing ID + 1, zero-padded to 3 digits; slug in kebab-case). Replace the frontmatter above with the spike item frontmatter (`type: spike`, `status: raw`, `created: <today>`, `updated: <today>`, `stage: 1`, `stage_attempt: 1`, plus `serves:` and `timebox:` — see below) and remove this banner. See the `dev/backlog.md` for structure and `dev/lifecycle/spike.md` for how this item's stages work.
 >
 > **A spike is never started by Claude.** The user starts it. Claude may propose one when a decision visibly hinges on an unvalidated technical assumption, and then waits.
 
-**Lifecycle:** spike — see `workflow-lifecycle-spike`
+**Lifecycle:** spike — see `dev/lifecycle/spike.md`
 
 <!--
 Spike frontmatter carries two fields the other types do not:
@@ -42,7 +42,7 @@ spike here.>
 Stage sections are added as the item enters each stage of the spike lifecycle
 (Stage 1 Question → Stage 2 Experiment → Stage 3 Report back).
 Each stage has ### Discussion (with #### YYYY-MM-DD sub-headers for dated notes)
-+ ### Outcome + **Approved:** date. See workflow-lifecycle-spike for specifics.
++ ### Outcome + **Approved:** date. See dev/lifecycle/spike.md for specifics.
 
 Stage 1 is not approved until five things are written down:
   - the question (one, answerable)

@@ -14,7 +14,7 @@ status: template
 > "Optional sections" further down is OPTIONAL — keep the ones your
 > project actually needs, delete the rest. Do not leave empty section
 > headers; a placeholder header is worse than no section. See the
-> `workflow-architecture` skill for the full artefact spec.
+> `dev/lifecycle/stages/architecture.md` for the full artefact spec.
 
 ## Overview
 

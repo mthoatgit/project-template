@@ -31,7 +31,7 @@ status: template
 - `docs/tests/TEST-<NNNN>-*.md` carries these header fields:
   - `**REQ:**` — the REQs it verifies (the anchor). One or more, comma-separated.
   - `**Task:**` — **exactly ONE** task ID: the *primary* task whose Ralph Loop must green this test.
-  - `**Also-covers:**` — OPTIONAL. Additional task IDs the test exercises as a side effect. Informational only; the orchestrator ignores this field. See `workflow-tests` "Work-item anchoring" for the single-`**Task:**` rationale.
+  - `**Also-covers:**` — OPTIONAL. Additional task IDs the test exercises as a side effect. Informational only; the orchestrator ignores this field. See `dev/lifecycle/stages/tests.md` "Work-item anchoring" for the single-`**Task:**` rationale.
 
 **Relationship cardinality.**
 
@@ -62,7 +62,7 @@ Every REQ maps to at least one verification mode at Stage 5 (Tests) of the featu
 
 **Mode-selection rule.** If a REQ describes observable behavior, choose Behavioral. If it describes structural constraints on artefacts (files exist, headers present, patterns not matched), choose Structural. If it demands a human quality judgement, choose Procedural. When a REQ genuinely admits multiple modes (e.g. a documentation REQ that needs both a grep-able presence check AND a human discoverability judgement), file **multiple tests, one per mode** — one test = one atomic verification intent.
 
-The `workflow-lifecycle-featurework` rule "Stage 5 cannot be null" is preserved. "Not null" means "produces artefacts in one of the three modes" — not "produces pytest scenarios specifically".
+The `dev/lifecycle/change.md` rule "Stage 5 cannot be null" is preserved. "Not null" means "produces artefacts in one of the three modes" — not "produces pytest scenarios specifically".
 
 ## Behavioral tests
 
@@ -81,7 +81,7 @@ Standard test-pyramid discipline for runtime code.
 - A **controller / API endpoint** is done when <criterion>.
 - The **system** is done when <the E2E happy-path scenario passes>.
 
-**Entry-point anchoring** (from `workflow-tests`): for every user-observable outcome, at least one behavioral scenario per Epic MUST exercise the code from the first user contact — root widget rendered via `main()` for UI, real HTTP call with an external `Origin` header for a web API, `main()` for a CLI. Widget/unit-in-isolation scenarios are welcome IN ADDITION, never INSTEAD.
+**Entry-point anchoring** (from `dev/lifecycle/stages/tests.md`): for every user-observable outcome, at least one behavioral scenario per Epic MUST exercise the code from the first user contact — root widget rendered via `main()` for UI, real HTTP call with an external `Origin` header for a web API, `main()` for a CLI. Widget/unit-in-isolation scenarios are welcome IN ADDITION, never INSTEAD.
 
 ## Structural tests
 

@@ -1,6 +1,6 @@
 # Backlog
 
-Living list of items to circle back on — bugs and changes. Universal capture-and-shape flow per the `workflow-backlog` skill.
+Living list of items to circle back on — bugs, changes and spikes. Universal capture-and-shape flow per the `dev/backlog.md`.
 
 **Scope of this backlog:** this project's product-level items — features, gaps, tweaks, and bugs that belong to THIS project. Meta-level items about the workflow itself (skills, orchestrator, conventions) belong in the upstream `project-template` backlog, not here.
 
@@ -8,7 +8,7 @@ Living list of items to circle back on — bugs and changes. Universal capture-a
 
 ## Structure & Conventions
 
-- **Types.** Two: `bug`, `change`. Each type has its own template (`templates/_TEMPLATE_<type>.md`) with type-specific capture questions.
+- **Types.** Three: `bug`, `change`, `spike`. Each type has its own template (`templates/_TEMPLATE_<type>.md`) with type-specific capture questions.
 - **One file per item.** Format `<NNN>-<slug>.md` for active items, `archive/<NNN>-<slug>.md` for done/dropped/superseded. IDs are stable from assignment (global counter across all types, no renumbering). Slug in kebab-case and carries the topic keyword for grep.
 - **Universal frontmatter.** New items carry `type`, `status`, `created`, `updated`, `stage`, `stage_attempt` as YAML frontmatter. `stage` starts at `1` and moves via stage-approval (or walk-back); `stage_attempt` counts attempts per stage.
 - **Timestamps.** Every row in the index carries only `Created`. The item frontmatter additionally carries `updated` — bumped on every content edit (including status flip), but not mirrored into the index.
@@ -23,7 +23,7 @@ Living list of items to circle back on — bugs and changes. Universal capture-a
   - `/backlog <type> <oneliner>` — new item, type given directly
   - `/backlog <oneliner>` — new item, type asked interactively
   - `/backlog <NNN-slug>` — open / extend / promote an existing item
-- **Lifecycle & Stages.** Every item type is bound to a lifecycle. `workflow-lifecycle-featurework` for change (5 stages), `workflow-lifecycle-bug` for bug (4 stages).
+- **Lifecycle & Stages.** Every item type is bound to a lifecycle. `dev/lifecycle/change.md` for change (6 stages), `dev/lifecycle/bug.md` for bug (4 stages), `dev/lifecycle/spike.md` for spike (3 stages).
 - **Terminal exits.**
   - `done` — All applicable stages complete.
   - `dropped` — Item considered and discarded.
