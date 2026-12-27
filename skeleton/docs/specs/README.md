@@ -32,6 +32,6 @@ docs/concept.md → Constraints. -->
 
 | Epic | Name | Folder | Covers |
 |---|---|---|---|
-| E1 | <Foundation>    | [epics/E1-<slug>/](epics/E1-<slug>/) | <NFR-IDs, capability summary> |
+| E1 | <Foundation>    | [epics/E1-<slug>/](epics/E1-<slug>/) | <REQ-IDs, capability summary> |
 | E2 | <Module>        | [epics/E2-<slug>/](epics/E2-<slug>/) | <REQ-IDs> |
 | E3 | <Module>        | [epics/E3-<slug>/](epics/E3-<slug>/) | <REQ-IDs> |

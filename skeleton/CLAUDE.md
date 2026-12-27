@@ -51,7 +51,7 @@ Claude MUST run the primary check before declaring a task done:
 - <primary check, e.g. `mvn verify`>
 - <optional secondary checks: type-check, lint, integration suite>
 
-Scenario coverage: `docs/tests/README.md`.
+Test cases: below each acceptance criterion in `docs/tasks/`.
 
 ## Dev Environment
 

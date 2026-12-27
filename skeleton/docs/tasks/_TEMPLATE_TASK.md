@@ -1,5 +1,8 @@
 ---
-status: template
+status: template              # remove this line when filling the file
+epic: E<N>-<slug>
+source: <NNN-slug>            # backlog item
+depends_on: [TASK-<NNNN>]     # optional, remove the line if there are none
 ---
 
 # TASK-<NNNN> — <Task Title>
@@ -7,15 +10,12 @@ status: template
 > **Template.** This file defines the canonical structure for every task in this project. To create a new task:
 >
 > 1. Copy this file to `TASK-<NNNN>-<slug>.md` directly under `docs/tasks/` — no per-Epic subdirectory. `NNNN` is the next free four-digit global counter across `docs/tasks/TASK-*` and `docs/tasks/BUG-*` (they share one namespace); `<slug>` is a kebab-case topical keyword.
-> 2. Fill in placeholders.
+> 2. Fill in placeholders. Remove the line `status: template` and the comments in the frontmatter, keep the rest of it.
 > 3. Remove this banner **and any optional sections that don't apply**.
 > 4. Add a row to `docs/tasks/index.md` with `Type: task`.
 > 5. Commit.
 >
-> Task IDs are stable — never reused, never renumbered. One task per file. All task and bug files live flat directly under `docs/tasks/`; there are no `E<N>/` or `cross/` subdirectories. Epic ownership is expressed via the `**Epic:**` header field.
-
-**Epic:** <E<N>-<slug> OR the literal `none` for cross-Epic / project-wide tasks>
-**Source:** [[NNN-slug]]
+> Task IDs are stable — never reused, never renumbered. One task per file. All task and bug files live flat directly under `docs/tasks/`; there are no `E<N>/` or `cross/` subdirectories. Epic ownership is expressed via the field `epic`, not by the folder. The status is only in `docs/tasks/index.md`.
 
 ## Requirements
 
@@ -50,13 +50,23 @@ Optional section — add when the task's implementation is constrained by one or
 
 ## Acceptance Criteria
 
-<Observable, verifiable outcomes that prove the task is done. Required.>
+<What must be true after this task. Required, at least one criterion. Each
+criterion names the requirement statement it comes from. Only a purely
+technical criterion has no reference.
 
-- <Observable outcome 1>
-- <Observable outcome 2>
+Stage 4 writes the criteria. Stage 5 adds the test cases below them, at least
+one per criterion: the situation and the expected result. The test code names
+a test case as `TASK-<NNNN> AC-1.1`. Numbers count within this file and are
+never changed or reused.>
 
-## Dependencies
+### AC-1: <Criterion> (REQ-<NNNN>.<N>)
 
-> **Optional section.** Remove entirely if there are no real prerequisites. Do not list trivial or implicit dependencies.
+- **AC-1.1** <Situation>
+  Expected: <result>
+- **AC-1.2** <Situation>
+  Expected: <result>
 
-- <TASK-<NNNN> — earlier task or external prerequisite>
+### AC-2: <Criterion> (REQ-<NNNN>.<N>)
+
+- **AC-2.1** <Situation>
+  Expected: <result>

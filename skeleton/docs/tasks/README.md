@@ -1,6 +1,6 @@
 # Work Items
 
-Task and bug files live flat directly under `docs/tasks/`. There are no per-Epic subdirectories and no `cross/` subdirectory — Epic ownership is expressed via each file's `**Epic:**` header field, not by folder placement.
+Task and bug files live flat directly under `docs/tasks/`. There are no per-Epic subdirectories and no `cross/` subdirectory — Epic ownership is expressed via each file's frontmatter field `epic`, not by folder placement.
 
 ## Layout
 
@@ -23,11 +23,11 @@ docs/tasks/
 
 ## Epic ownership
 
-Every task and bug file carries an `**Epic:**` header field. The value MUST be either an Epic ID (e.g. `E1-<slug>`) or the literal `none` — the latter for cross-Epic or project-wide work items that do not sit under any single Epic. `docs/tasks/index.md`'s `Epic` column mirrors this field and is the primary Epic-navigation surface.
+Every task and bug file carries the frontmatter field `epic`. The value MUST be either an Epic ID (e.g. `E1-<slug>`) or the literal `none` — the latter for project-wide work items that do not sit under any single Epic. The orchestrator does not run these. `docs/tasks/index.md`'s `Epic` column mirrors this field and is the primary Epic-navigation surface.
 
 ## Templates
 
 - [`_TEMPLATE_TASK.md`](_TEMPLATE_TASK.md) — canonical structure for task files.
 - [`_TEMPLATE_BUG.md`](_TEMPLATE_BUG.md) — canonical structure for bug files.
 
-Both templates carry `status: template` frontmatter and inline banner per `~/.claude/rules/templates.md`; remove both when filling with real content.
+Both templates carry the line `status: template` in the frontmatter and an inline banner. Remove both when filling with real content, and keep the other fields of the frontmatter.

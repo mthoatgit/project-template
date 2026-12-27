@@ -59,7 +59,7 @@ The full rules live in the `dev` skill, `~/.claude/skills/dev/`.
 ... approve Stage 3, commit ...
                                     Stage 4 (Task-Breakdown) writes docs/tasks/TASK-<NNNN>-*.md
 ... approve Stage 4, commit ...
-                                    Stage 5 (Tests) writes docs/tests/TEST-<NNNN>-*.md (item archives)
+                                    Stage 5 (Tests) adds the test cases to the task files
 ... approve Stage 5, commit ...
 "Implement Epic 1"                    ← Implementation phase — orchestrator-driven TDD loop
 "Finish Epic 1"                       ← Self-review + open PR
@@ -80,14 +80,11 @@ skeleton/                          Everything copied into new downstream project
     │   ├── README.md, index.md, templates/, archive/
     ├── specs/                      Requirements — Epic folders + per-REQ files
     │   ├── README.md
-    │   ├── epics/_TEMPLATE.md, _REQ-TEMPLATE.md
-    │   └── cross-cutting/_TEMPLATE.md
+    │   └── epics/_TEMPLATE.md, _REQ-TEMPLATE.md
     ├── architecture/system-design.md
     ├── adr/                        Architecture decisions (README + _TEMPLATE)
-    ├── tasks/                      Implementation work items (TASK/BUG shared namespace)
-    │   └── README.md, index.md, _TEMPLATE_TASK.md, _TEMPLATE_BUG.md
-    └── tests/                      Test specs (three-mode framework)
-        └── README.md, strategy.md, index.md, _TEMPLATE_{BEHAVIORAL,STRUCTURAL,PROCEDURAL}.md, cross-cutting/
+    └── tasks/                      Implementation work items with their test cases (TASK/BUG shared namespace)
+        └── README.md, index.md, _TEMPLATE_TASK.md, _TEMPLATE_BUG.md
 
 CLAUDE.md                          project-template's own maintainer context
 README.md                          this file
@@ -97,10 +94,10 @@ scripts/init-verify.py             post-write autofix + hard-check run by /dev n
 
 ## Replacing the placeholders (downstream)
 
-Template files are signalled by (1) `status: template` YAML frontmatter and (2) an inline banner. When filling with real content, remove both.
+Template files are signalled by (1) `status: template` YAML frontmatter and (2) an inline banner. When filling with real content, remove both; other frontmatter fields stay.
 
-- **Multi-instance blueprints** (`_TEMPLATE_*.md`) stay as templates forever; copied to produce real files (`REQ-0001-bar.md`, `TASK-0001-baz.md`, `TEST-0001-quux.md`, `001-my-slug.md`).
-- **Single-instance placeholders** (`docs/concept.md`, `docs/architecture/system-design.md`, `docs/specs/README.md`, `docs/tests/README.md`, `docs/tests/strategy.md`, `CLAUDE.md`, `README.md`): one file at the final path with placeholder content; frontmatter removed when filled.
+- **Multi-instance blueprints** (`_TEMPLATE_*.md`) stay as templates forever; copied to produce real files (`REQ-0001-bar.md`, `TASK-0001-baz.md`, `001-my-slug.md`).
+- **Single-instance placeholders** (`docs/concept.md`, `docs/architecture/system-design.md`, `docs/specs/README.md`, `CLAUDE.md`, `README.md`): one file at the final path with placeholder content; frontmatter removed when filled.
 
 ## Related repositories
 
