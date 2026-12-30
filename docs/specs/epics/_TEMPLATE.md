@@ -1,5 +1,5 @@
 ---
-status: template                 # draft, approved, in-progress or merged
+status: template                 # draft, approved, in-progress, implemented, done or merged
 branch: epic/<N>-<slug>
 pr_title: "Epic <N>: <Epic Name>"
 source: <NNN-slug>               # backlog item whose Stage 2 created this Epic
